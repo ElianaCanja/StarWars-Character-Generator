@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Final project</title>
+    <style>
+        body {
+            background-image: url(images/jeremy-thomas-E0AHdsENmDg-unsplash.jpg);
+            background-size: cover;
+        }
+
+        .container {
+            border: 1px solid rgb(75, 73, 149);
+            background-image:url(images/cade-roberts-EpIUbeFrqwQ-unsplash.jpg);
+            background-size: cover;
+            border-radius: 20%;
+            height: 500px;
+            width: 500px;
+            position: absolute;
+            top: 20%;
+            left: 30%;
+            margin-top: -50px;
+            margin-left: -50px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 30px;
+            overflow: hidden;
+
+        }
+
+        button {
+            border: 1px solid rgb(0, 0, 0);
+            background-color:  rgb(75, 73, 149);
+            border-radius: 50%;
+            height: 100px;
+            width: 200px;
+            position: absolute;
+            top: 50%;
+            left: 65%;
+            margin-top: -50px;
+            margin-left: -50px;
+            font-family: fantasy;
+            font-size: 25px;
+            color:aliceblue;
+
+        }
+
+        div {
+            font-family: monospace;
+            font-size: 25px;
+            font-weight: bold;
+            color:aliceblue;
+        }
+
+        img {
+            padding: 30px;
+            background-size: cover;
+            height: 300px;
+            width: 300px;
+            font-family: monospace;
+            border-radius: 20%;
+            background-size: cover;
+        }
+        h1{
+            font-family:fantasy;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="space">
+        <h1> Name </h1>
+        <div id="height"> Height:</div>
+        <div id="hair_color"> Hair Color:</div>
+        <div id="eye_color"> Eye Color:</div>
+        <div id="gender"> Gender:</div>
+        <img id="characterImage" src="" alt="">
+    </div>
+
+
+    <button id="myButton"> Retrieve Data</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js"></script>
+    <script>
+
+        $(document).ready(function () {
+            $("button").on("click", function () {
+                // e.preventDefault()
+                // $("#name").html("Hello <b>world</b>!")
+                const randomId = Math.ceil(Math.random() * 88);
+
+                $.get(
+                    `https://akabab.github.io/starwars-api/api/id/${randomId}.json`,
+                    function (data) {
+                        $("h1").text(data['name']);
+                        $("#height").text('Height: ' + data['height']);
+                        $("#hair_color").text('Hair color: ' + data['hairColor']);
+                        $("#eye_color").text('Eye Color: ' + data['eyeColor']);
+                        $("#gender").text('Gender: ' + data['gender']);
+                        $("#characterImage").attr("src", data['image']);
+
+                    }
+                );
+
+            })
+        })
+
+
+    </script>
+
+</body>
+
+</html>
